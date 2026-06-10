@@ -1,0 +1,72 @@
+---
+title: Os propósitos do ENEM
+authors:
+  - name: Gabriel
+    affiliation: USP
+    roles: writing
+    corresponding: true
+  - name: Samuel 
+    affiliation: USP
+    roles: writing
+    corresponding: false
+  - name: Pedro 
+    affiliation: USP
+    roles: writing
+    corresponding: false
+  - name: Ewout
+    affiliation: USP
+    roles: writing
+    corresponding: true
+
+bibliography: references.bib
+---
+
+## Introdução
+This is a simple placeholder for the manuscript's main document [@knuth84].
+
+Gestores de educação usam avaliações padronizadas para diversas finalidades, como monitoramento das suas redes, regulação, responsabilização, a seleção e direcionamento de alunos ou para fins formativos e diagnósticos. A pressão de usar um exame desenhado com uma finalidade para outra finalidade é grande. Alguns exemplos recentes incluem o ENADE que a partir de 2025 além do seu tradicional papel de regulação de cursos de graduação vai funcionar como exame de seleção. O SARESP, uma prova de monitoramento e responsabilização da rede pública de ensino do estado de São Paulo, foi substituído no fim do ensino médio para a Prova Paulista, um exame de seleção.  O uso  do SAEB para fins de responsabilização ou bônus, além da sua finalidade original de monitoramento, já é consagrado no Brasil via o  IDEB.  Finalmente, o ENEM que era para avaliar o ensino médio no Brasil em 2009 se tornou uma prova com fins de seleção para o ensino superior. A sua finalidade simultânea de credenciamento de conclusão do ensino médio foi encerrada em 2016 mas recentemente há novamente chamadas para usar o ENEM para fins de certificação (MEC, 2024) ou responsabilização  (FERNANDES; PAZELLO; SCORZAFAVE, 2024). 
+
+É a responsabilidade de especialistas em avaliação educacional de alertar gestores de educação que o que é desejável ou conveniente nem sempre é possível. O autores da referência respeitada “Padrões de Avaliações Educacionais e Psicológicos” expressam assim: “A maioria dos testes educacionais irão servir melhor uma finalidade do que outras; e quanto mais finalidades um teste educacional deve servir, quanto menos é provável que vá servir estas finalidades de forma efetiva”. (AERA; APA; NCME, 2014, p. 188), (tradução do autor). 
+
+Contribuímos neste debate de duas maneiras. Traduzimos e adaptamos uma classificação de tipos de avaliações que ajuda a pensar sobre a mudança e uso simultâneo de propósitos diversos, trazendo à luz potenciais problemas de validade de avaliações com múltiplos propósitos. Em seguida, apresento visualizações que revelem de forma transparente que o ENEM é desenhado para fins de seleção de indivíduos de alto desempenho e que isto, consequentemente,  torna o exame inadequado para fins de avaliação sistêmica ou credenciamento do ensino médio.
+
+
+## Metodologia
+
+A principal referência na área de avaliação educacional localiza o alvo da validação de testes no uso e interpretação dos resultados. As evidências de validade, portanto, se referem ao propósito do teste, e sempre em relação ao público alvo (a população sob estudo e os agentes que vão usar os resultados).  A Figura 1 mostra uma forma de classificar avaliações em termos do seu principal propósito. Neste arcabouço, uma pergunta importante é:  quem vai usar os resultados para qual finalidade (HO, 2021)?
+
+Neste entendimento, o desenho de um teste necessariamente o torna, mesmo de forma implícita,  mais adequado para determinados propósitos e menos para outros. 
+
+A classificação em termos de propósitos sugere que analisamos as características de testes e exames e que buscamos evidências que suportam o seu uso pretendido. Além disso, lembra que mesmo tendo evidências de validade para um propósito, isso não implica que há validade para outros propósitos. 
+
+Exemplificando o raciocínio, para afirmar a validade do, por exemplo, o PISA, não é suficiente analisar o teste ou seus questões, mas é preciso fazer isso em relação ao seu propósito de monitoramento do desempenho e equidade de sistemas de ensino nacionais (TAUT; PALACIOS, 2016).  Vamos fazer esta pergunta em relação ao ENEM: o exame no seu atual desenho pode ser usado para fins de seleção de indivíduos (seu propósito desde 2009) e simultaneamente para fins de monitoramento sistêmico, como está sendo proposta? Uma forma limitada, mas importante, de caracterizar um exame é pelas suas propriedades psicométricas como unidimensionalidade, invariância da medida e o valor dos parâmetros dos itens. É nesta última característica que vamos focar para caracterizar o desenho do ENEM. Buscaremos mostrar que, por causa das dificuldades das questões, o ENEM não é um exame adequado para avaliar a grande maioria  dos alunos do ensino médio no Brasil.
+
+A divulgação, desde 2022, dos parâmetros TRI dos itens do ENEM, juntos com os microdados, pelo INEP permite importantes análises das propriedades psicométricas do exame. Vamos, primeiro, reproduzir o cálculo das notas ENEM feito pelo INEP, segundo, calcular as incertezas padrão destas notas, terceiro, calcular a chamada “curva de informação” das provas, comparar a dificuldade dos itens com a distribuição das proficiências dos candidatos e, finalmente, calcular as notas de provas resolvidas “aleatoriamente”. Os resultados de todas estas análises permitem caracterizar o ENEM como um exame de seleção, inadequado para fins diagnósticos.
+
+
+## Resultados
+
+Tendo o valor dos parâmetros TRI dos itens divulgados pelo INEP é um exercício simples de reproduzir as notas nos microdados com algumas linhas de python ou usando bibliotecas de código aberto (CHALMERS, 2012).  Conseguimos reproduzir, exatamente, as notas ENEM divulgadas pelo INEP usando as padrões de resposta e os parâmetros TRI dos itens, assumindo os fatores de conversão da Tabela 1 para converter a escala TRI (variando com desvio padrão um em torno de zero) para a escala ENEM (variando com desvio padrão de aproximadamente 100 em torno de 500). Usaremos estes fatores de conversão para apresentar os resultados a seguir na escala ENEM, o que ajuda a interpretação dos resultados. 
+A reprodução das notas ENEM traz também sua incerteza padrão, definida como a largura ou, mais especificamente, o desvio padrão da distribuição posterior da nota (o INEP usa o método EAP para calcular as notas). As incertezas condicionais nas notas ajudam caracterizar a prova e justificar sua validade para sua finalidade pretendida. É uma das contribuições deste trabalho, já que as incertezas não são divulgadas pelo INEP.
+
+Usaremos a prova Ciências da Natureza  do ENEM de 2022 para exemplificar nosso argumento, tendo em mente que os parâmetros TRI das outras provas e outros anos podem ser um pouco diferentes, porém sem mudar as principais conclusões.  Vemos (Figura 2), que as incertezas padrão para esta prova variam de 20 pontos na escala ENEM para notas por volta de 700 (dois desvios padrão acima da média) até 80 pontos para notas abaixo da média da prova.
+
+
+Tradicionalmente em TRI, a caracterização de um teste é por meio da curva de informação (DE ANDRADE; TAVARES; DA CUNHA VALLE, 2000).  Para uma prova de seleção ou credenciamento, onde é preciso distinguir bem entre indivíduos ou se assegurar que indivíduos estão acima de um determinado nível de proficiência, esta curva deve ter um pico bem definido para obter informação precisa numa determinada região de dificuldade. Por outro lado, um teste que visa avaliar de forma precisa a população inteira deve ter uma curva de informação que é apreciável no range inteiro das proficiência da população. Calculamos a curva de informação das provas do ENEM usando a fórmula para o modelo 3PL:
+
+$$
+I(\theta) = \sum_{i=1}^{45} \frac{a^2Q_{i}(P_{i}-c)^2}{P_{i}(1-c)^2}
+$$
+com $P_{i} = P(\theta|a,b,c) = P_{\mathrm{3PL}}$ a probabilidade de acertar um item com parâmetros $a,b,c$ para um candidato de proficiência $\theta$ e $Q = 1-P$.
+
+A curva de informação tem uma interpretação simples: é o inverso (o raiz quadrado) da incerteza padrão para esta proficiência $\theta$, $\sigma_{\theta} = 1/\sqrt{I(\theta)}$. O nome "informação" para esta quantidade faz sentido, já que quanto mais informação, menos a incerteza na nota e vice-versa. Pela expressão acima podemos inferir que quanto maior o parâmetro de discriminação $a$ é, mais informação este item dá. Da mesma forma, um item dá mais informação para candidatos com proficiências $\theta$ próximo ao parâmetro de dificuldade $b$ do item. Isso fica mais ou menos claro quando percebemos que (tomamos o caso c=0 para facilitar) $QP^2/P = (1-P)P = P-P^2$ é máximo quando $P = 0.5$ ou seja, quando $\theta$ está próximo ao valor de $b$.
+
+Uma das vantagens do TRI é a possibilidade de comparar a dificuldade dos itens de um teste com a distribuição das proficiências na população de interesse.  Ao exemplo dos autores do relatório técnico da PISA (OECD, 2024, p. 295), calculamos a habilidade em que a probabilidade de resposta é 65% (“RP65”) para os itens do ENEM, a partir dos parâmetros do TRI fornecido pelo INEP. No modelo 3PL usado para o ENEM, esta medida para a dificuldade dos itens é menos ambígua do que usar o parâmetro de dificuldade diretamente.  Com estas dificuldades dos itens, podemos fazer uma comparação com a distribuição das habilidades na população usando uma visualização chamada “mapa de Wright” (BRIGGS, 2019; WRIGHT, 1997), que permite localizar a dificuldade dos itens na distribuição de proficiência da população de interesse. Para um exame com propósito de monitoramento ou avaliação sistêmica como o PISA é desejável que haja itens que cobrem toda a distribuição, de modo a medir toda população com a melhor precisão possível. Por outro lado, um exame de seleção ou certificação pode ter os itens concentrados na faixa de proficiência de interesse, com a finalidade de distinguir bem entre “aptos” e “não-aptos”.
+
+Na Figura 3 fazemos a comparação com a distribuição de proficiência na população de candidatos do ano da prova. A visualização mostra claramente que para a grande maioria desta população é pouco provável acertar a grande maioria das questões desta prova. Há poucas questões nesta prova com dificuldades (RP65 ou probabilidade de acertar de 65
+%) abaixo de 600 pontos na escala ENEM e nenhuma questão é adequada para proficiências abaixo da média. 
+
+Finalmente, mostramos notas simuladas, geradas com padrões de resposta completamente aleatórios. A dificuldade da prova e o método EAP do cálculo das notas significam que notas entre 400 e 500 no ENEM são essencialmente indistinguíveis de padrões de resposta aleatórios.
+
+## Conclusão
+Os resultados acima mostram que o ENEM traz muito pouca informação sobre candidatos com desempenho abaixo ou até um pouco acima da média. O tamanho das incertezas padrão e portanto os intervalos de confiança é tão grande que quase nada pode ser concluído sobre indivíduos, além de ter um desempenho médio ou baixo. As simulações de respostas ao acaso mostram que também quase nada pode ser dito sobre as médias de grupos, especialmente de escolas com poucos participantes. Usar o ENEM para fins de avaliação de sistemas de ensino deixaria fora de consideração toda informação sobre a população com desempenho próximo ou abaixo da média. 
